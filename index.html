@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Light is Good × Grupo Tres — Café da Manhã em Cápsula</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&family=Nunito+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --primary: #600057;
+      --primary-dark: #3d0038;
+      --primary-light: #8a0080;
+      --accent: #e5295f;
+      --accent-light: #ff4d7a;
+      --accent-dark: #c01f4d;
+      --white: #ffffff;
+      --white-80: rgba(255,255,255,0.8);
+      --white-60: rgba(255,255,255,0.6);
+      --white-30: rgba(255,255,255,0.3);
+      --white-10: rgba(255,255,255,0.1);
+      --white-06: rgba(255,255,255,0.06);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Nunito Sans', sans-serif;
+      background-color: var(--primary-dark);
+      color: var(--white);
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Rubik', sans-serif;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      max-width: 1200px;
+      z-index: 50;
+      background: rgba(60, 0, 56, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--white-10);
+      border-radius: 16px;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--white-60);
+      text-decoration: none;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--white); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: white;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 0.8rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 22px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-light);
+      transform: translateY(-1px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(145deg, var(--primary-dark) 0%, var(--primary) 60%, #7a0070 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 24px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      right: -200px;
+      width: 600px;
+      height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,41,95,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -150px;
+      left: -150px;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(229,41,95,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white-10);
+      border: 1px solid var(--white-20, rgba(255,255,255,0.2));
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white-80);
+      margin-bottom: 32px;
+    }
+
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.3); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 0 0 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero h1 .accent { color: var(--accent); }
+
+    .hero-sub {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      font-weight: 300;
+      color: var(--white-80);
+      margin: 0 0 24px;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-desc {
+      max-width: 680px;
+      margin: 0 auto 40px;
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--white-60);
+    }
+
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--white-40, rgba(255,255,255,0.4));
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-top: 60px;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--white-40, rgba(255,255,255,0.4));
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* SECTIONS */
+    section {
+      padding: 100px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      max-width: 100%;
+      padding: 100px 0;
+    }
+
+    .section-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-label::before {
+      content: '';
+      width: 28px;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin: 0 0 16px;
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      line-height: 1.75;
+      color: var(--white-60);
+      max-width: 700px;
+    }
+
+    /* DIVIDER */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--white-10), transparent);
+    }
+
+    /* CARDS */
+    .card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--white-10);
+      border-radius: 20px;
+      padding: 32px;
+      transition: background 0.3s, border-color 0.3s, transform 0.25s;
+    }
+
+    .card:hover {
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(229,41,95,0.3);
+      transform: translateY(-4px);
+    }
+
+    .card-accent {
+      background: linear-gradient(135deg, rgba(229,41,95,0.15), rgba(229,41,95,0.05));
+      border-color: rgba(229,41,95,0.25);
+    }
+
+    /* STAT CARDS */
+    .stat-number {
+      font-family: 'Rubik', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--white-60);
+      line-height: 1.5;
+    }
+
+    /* ACCENT BAR */
+    .accent-bar {
+      width: 40px;
+      height: 4px;
+      background: var(--accent);
+      border-radius: 4px;
+      margin-bottom: 20px;
+    }
+
+    /* NUMBER BADGE */
+    .num-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: white;
+      flex-shrink: 0;
+    }
+
+    /* PILL */
+    .pill {
+      display: inline-block;
+      background: var(--white-10);
+      border: 1px solid var(--white-10);
+      border-radius: 100px;
+      padding: 5px 14px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--white-80);
+    }
+
+    .pill-accent {
+      background: rgba(229,41,95,0.2);
+      border-color: rgba(229,41,95,0.4);
+      color: #ff7a9f;
+    }
+
+    /* ARROW */
+    .flow-arrow {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(229,41,95,0.2);
+      border: 1px solid rgba(229,41,95,0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* GRADIENT BG SECTION */
+    .bg-gradient-section {
+      background: linear-gradient(180deg, var(--primary-dark) 0%, var(--primary) 50%, var(--primary-dark) 100%);
+    }
+
+    /* CLOSING */
+    .closing {
+      background: linear-gradient(145deg, var(--primary) 0%, #8a0080 50%, var(--accent-dark) 100%);
+      text-align: center;
+      padding: 120px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .closing::before {
+      content: '';
+      position: absolute;
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 800px;
+      height: 800px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    /* CTA BUTTON */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent);
+      color: white;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      border: none;
+      border-radius: 14px;
+      padding: 18px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 8px 32px rgba(229,41,95,0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-light);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 40px rgba(229,41,95,0.5);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      color: white;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      border: 1.5px solid var(--white-30);
+      border-radius: 14px;
+      padding: 17px 36px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .btn-secondary:hover {
+      background: var(--white-10);
+      border-color: var(--white-60);
+      transform: translateY(-2px);
+    }
+
+    /* PRODUCT FAMILY CARD */
+    .family-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--white-10);
+      border-radius: 24px;
+      padding: 40px 36px;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .family-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(229,41,95,0.4);
+    }
+
+    .family-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--primary-light));
+    }
+
+    .family-number {
+      font-family: 'Rubik', sans-serif;
+      font-size: 5rem;
+      font-weight: 900;
+      color: var(--white-06, rgba(255,255,255,0.06));
+      line-height: 1;
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      letter-spacing: -0.04em;
+    }
+
+    /* STEPS */
+    .step-connector {
+      width: 2px;
+      flex: 1;
+      background: linear-gradient(180deg, rgba(229,41,95,0.5), rgba(229,41,95,0.1));
+      margin: 0 auto;
+    }
+
+    /* GRID HELPERS */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .grid-4, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      nav { padding: 12px 18px; }
+      .nav-cta { padding: 8px 16px; font-size: 0.75rem; }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+
+    /* FLAVOR TAG */
+    .flavor-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: var(--white-80);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--white-10);
+    }
+
+    .flavor-tag:last-child { border-bottom: none; }
+
+    .flavor-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* COMPARISON */
+    .vs-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 900;
+      font-size: 1.5rem;
+      color: var(--accent);
+    }
+
+    /* HIGHLIGHT BOX */
+    .highlight-box {
+      background: linear-gradient(135deg, rgba(229,41,95,0.15), rgba(96,0,87,0.3));
+      border: 1px solid rgba(229,41,95,0.3);
+      border-radius: 20px;
+      padding: 32px 40px;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav role="navigation" aria-label="Navegação principal">
+  <span class="nav-logo">Light is Good <span>×</span> Grupo Tres</span>
+  <ul class="nav-links">
+    <li><a href="#oportunidade">Oportunidade</a></li>
+    <li><a href="#tese">A Tese</a></li>
+    <li><a href="#produtos">Produtos</a></li>
+    <li><a href="#parceria">Parceria</a></li>
+  </ul>
+  <a href="#contato" class="nav-cta">Ver proposta</a>
+</nav>
+
+<!-- HERO -->
+<style>
+  @keyframes float-a {
+    0%, 100% { transform: translateY(0px) rotate(-8deg) scale(1); }
+    50%       { transform: translateY(-22px) rotate(-5deg) scale(1.02); }
+  }
+  @keyframes float-b {
+    0%, 100% { transform: translateY(0px) rotate(7deg) scale(1); }
+    50%       { transform: translateY(-18px) rotate(10deg) scale(1.02); }
+  }
+  @keyframes float-c {
+    0%, 100% { transform: translateY(0px) rotate(-4deg) scale(1); }
+    50%       { transform: translateY(-28px) rotate(-7deg) scale(1.02); }
+  }
+
+  .pkg-bolo  { animation: float-a 5.5s ease-in-out infinite; }
+  .pkg-sopa  { animation: float-b 4.8s ease-in-out infinite 0.8s; }
+  .pkg-waffle { animation: float-c 6.2s ease-in-out infinite 1.6s; }
+
+  .pkg-shadow {
+    filter: drop-shadow(0 32px 48px rgba(0,0,0,0.55)) drop-shadow(0 8px 16px rgba(229,41,95,0.18));
+  }
+
+  @media (max-width: 900px) {
+    .hero-packages { display: none !important; }
+    .hero-text-col { max-width: 100% !important; text-align: center !important; }
+    .hero-text-col .hero-badge { justify-content: center; }
+    .hero-text-col .hero-btns { justify-content: center !important; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .pkg-bolo, .pkg-sopa, .pkg-waffle { animation: none; }
+  }
+</style>
+
+<div class="hero" role="banner" style="text-align:left;align-items:center;justify-content:flex-start;padding-top:120px;padding-bottom:80px;padding-left:max(24px, calc((100% - 1200px)/2 + 24px));padding-right:24px;">
+
+  <!-- Texto à esquerda -->
+  <div class="hero-text-col" style="position:relative;z-index:2;max-width:560px;flex-shrink:0;">
+    <div class="hero-badge" style="display:inline-flex;">
+      <div class="hero-badge-dot" aria-hidden="true"></div>
+      Proposta estratégica · Fortaleza, Abril 2026
+    </div>
+    <h1 style="text-align:left;">Café da Manhã<br><span class="accent">em Cápsula</span></h1>
+    <p class="hero-sub" style="text-align:left;">Light is Good × Grupo Tres</p>
+    <p class="hero-desc" style="text-align:left;margin-left:0;">
+      Uma proposta para criar uma nova categoria de alimentos secos, funcionais e escaláveis no varejo e no food service.
+    </p>
+    <div class="hero-btns" style="display:flex;gap:16px;flex-wrap:wrap;">
+      <a href="#oportunidade" class="btn-primary">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        Ver apresentação
+      </a>
+      <a href="#contato" class="btn-secondary">Contato</a>
+    </div>
+    <p class="hero-meta" style="text-align:left;margin-top:40px;">A mesma lógica da cápsula, agora aplicada à comida.</p>
+  </div>
+
+  <!-- Embalagens flutuando à direita -->
+  <div class="hero-packages" style="position:absolute;right:max(24px, calc((100% - 1200px)/2 + 24px));top:50%;transform:translateY(-50%);width:520px;height:560px;pointer-events:none;" aria-hidden="true">
+
+    <!-- Bolo — maior, centro-direita -->
+    <div class="pkg-bolo pkg-shadow" style="position:absolute;bottom:0;right:80px;width:300px;">
+      <img src="bolo.png" alt="" style="width:100%;display:block;" />
+    </div>
+
+    <!-- Sopa — topo esquerdo, menor -->
+    <div class="pkg-sopa pkg-shadow" style="position:absolute;top:0;left:0;width:220px;">
+      <img src="sopa.png" alt="" style="width:100%;display:block;" />
+    </div>
+
+    <!-- Waffle — meio direita, menor, atrás -->
+    <div class="pkg-waffle pkg-shadow" style="position:absolute;top:120px;right:0;width:200px;z-index:-1;opacity:0.9;">
+      <img src="waffle.png" alt="" style="width:100%;display:block;" />
+    </div>
+
+  </div>
+
+  <div class="hero-scroll" aria-hidden="true">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    scroll
+  </div>
+</div>
+
+<!-- GALERIA -->
+<div style="background:#3d0038;padding:80px 0 0;">
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;">
+    <div class="reveal" style="text-align:center;margin-bottom:48px;">
+      <div class="section-label" style="justify-content:center;">A Plataforma em Imagens</div>
+      <h2 class="section-title" style="font-size:clamp(1.6rem,3.5vw,2.4rem);">Quatro famílias. Infinitas ocasiões.</h2>
+    </div>
+  </div>
+
+  <!-- Grid galeria -->
+  <div style="max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,360px);gap:16px;" class="gallery-grid">
+
+    <!-- Imagem 1: Overnight/Mingau -->
+    <div class="gallery-item reveal" style="transition-delay:0.05s;position:relative;border-radius:24px;overflow:hidden;cursor:pointer;">
+      <img src="glass-cup-delicious-acai-brazilian-dessert.jpg"
+           alt="Overnight Oats Proteico com frutas vermelhas e chia"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" />
+      <div class="gallery-overlay" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(61,0,56,0.92) 0%, rgba(61,0,56,0.3) 50%, transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;">
+        <div class="pill pill-accent" style="align-self:flex-start;margin-bottom:10px;">Família 01</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 6px;line-height:1.2;">Overnight Oats<br>Proteico</h3>
+        <p style="font-size:0.83rem;color:rgba(255,255,255,0.65);margin:0;">Frio ou quente · Varejo e food service</p>
+      </div>
+    </div>
+
+    <!-- Imagem 2: Bolo Funcional -->
+    <div class="gallery-item reveal" style="transition-delay:0.1s;position:relative;border-radius:24px;overflow:hidden;cursor:pointer;">
+      <img src="slice-chocolate-cake-white-plate-with-fork-ready-be-enjoyed-bolo-de-chocolate.jpg"
+           alt="Fatia de bolo funcional de chocolate com garfo"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" />
+      <div class="gallery-overlay" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(61,0,56,0.92) 0%, rgba(61,0,56,0.3) 50%, transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;">
+        <div class="pill pill-accent" style="align-self:flex-start;margin-bottom:10px;">Família 02</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 6px;line-height:1.2;">Bolo Funcional<br>em Pó</h3>
+        <p style="font-size:0.83rem;color:rgba(255,255,255,0.65);margin:0;">Indulgência saudável · Alto valor percebido</p>
+      </div>
+    </div>
+
+    <!-- Imagem 3: Sopas -->
+    <div class="gallery-item reveal" style="transition-delay:0.15s;position:relative;border-radius:24px;overflow:hidden;cursor:pointer;">
+      <img src="bowl-creamy-pumpkin-soup-garnished-with-fresh-herbs-cracked-black-pepper-white-plate-with-marble-table-background-cozy-autumn-meal.jpg"
+           alt="Bowl de sopa cremosa de abóbora com ervas frescas"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" />
+      <div class="gallery-overlay" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(61,0,56,0.92) 0%, rgba(61,0,56,0.3) 50%, transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;">
+        <div class="pill pill-accent" style="align-self:flex-start;margin-bottom:10px;">Família 03</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 6px;line-height:1.2;">Sopas<br>Desidratadas</h3>
+        <p style="font-size:0.83rem;color:rgba(255,255,255,0.65);margin:0;">Refeição leve · Preparo sem barreira</p>
+      </div>
+    </div>
+
+    <!-- Imagem 4: Waffle -->
+    <div class="gallery-item reveal" style="transition-delay:0.2s;position:relative;border-radius:24px;overflow:hidden;cursor:pointer;">
+      <img src="waffle-with-strawberries-strawberries-top.jpg"
+           alt="Waffle empilhado com morangos frescos e calda"
+           style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.5s ease;" />
+      <div class="gallery-overlay" style="position:absolute;inset:0;background:linear-gradient(to top, rgba(61,0,56,0.92) 0%, rgba(61,0,56,0.3) 50%, transparent 100%);display:flex;flex-direction:column;justify-content:flex-end;padding:32px;">
+        <div class="pill pill-accent" style="align-self:flex-start;margin-bottom:10px;">Família 04</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 6px;line-height:1.2;">Waffle / Panqueca<br>em Pó</h3>
+        <p style="font-size:0.83rem;color:rgba(255,255,255,0.65);margin:0;">Sensação de comida fresca · Sem equipamento</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div style="max-width:1200px;margin:0 auto;padding:32px 24px 0;">
+    <p style="text-align:center;font-size:0.9rem;color:rgba(255,255,255,0.4);line-height:1.7;">
+      Do café da manhã ao jantar leve — <span style="color:rgba(229,41,95,0.8);">uma plataforma seca que resolve múltiplos momentos de consumo</span>.
+    </p>
+  </div>
+</div>
+
+<style>
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item:hover .gallery-overlay { background: linear-gradient(to top, rgba(61,0,56,0.97) 0%, rgba(61,0,56,0.5) 60%, rgba(96,0,87,0.15) 100%); }
+
+  @media (max-width: 640px) {
+    .gallery-grid {
+      grid-template-columns: 1fr !important;
+      grid-template-rows: repeat(4, 280px) !important;
+    }
+  }
+
+  @media (min-width: 641px) and (max-width: 1024px) {
+    .gallery-grid {
+      grid-template-rows: repeat(2, 280px) !important;
+    }
+  }
+</style>
+
+<!-- OPORTUNIDADE -->
+<div id="oportunidade" style="background:linear-gradient(180deg,#3d0038 0%,var(--primary,#600057) 100%);padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">02 · A Oportunidade</div>
+      <h2 class="section-title">O mercado mudou.<br>A categoria ainda não existe.</h2>
+      <p class="section-desc">A proposta nasce na convergência entre wellness, conveniência, densidade nutricional e um novo padrão de consumo mais prático.</p>
+    </div>
+
+    <div class="grid-4" style="margin-top:56px;">
+      <div class="card card-accent reveal" style="transition-delay:0.05s">
+        <div class="stat-number">US$ 1,8 tri</div>
+        <div class="stat-label">mercado global de wellness ao ano</div>
+      </div>
+      <div class="card card-accent reveal" style="transition-delay:0.1s">
+        <div class="stat-number">82%</div>
+        <div class="stat-label">consumidores nos EUA priorizam wellness</div>
+      </div>
+      <div class="card card-accent reveal" style="transition-delay:0.15s">
+        <div class="stat-number">53%</div>
+        <div class="stat-label">planejam comprar mais alimentos ricos em fibra</div>
+      </div>
+      <div class="card card-accent reveal" style="transition-delay:0.2s">
+        <div class="stat-number">~40%</div>
+        <div class="stat-label">planejam comprar mais superfoods e proteína vegetal</div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:28px;color:rgba(255,255,255,0.6);letter-spacing:0.04em;text-transform:uppercase;">Sinais que puxam o mercado</h3>
+      <div class="grid-2" style="gap:16px;">
+        <div class="reveal" style="display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+          <div class="num-badge">1</div>
+          <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.8);margin:0;">Consumidores priorizam saúde, mas sem abrir mão de praticidade e prazer.</p>
+        </div>
+        <div class="reveal" style="display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+          <div class="num-badge">2</div>
+          <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.8);margin:0;">A alimentação funcional sai do nicho e entra na rotina.</p>
+        </div>
+        <div class="reveal" style="display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+          <div class="num-badge">3</div>
+          <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.8);margin:0;">Cresce a busca por proteína, fibra, saciedade e melhor digestibilidade.</p>
+        </div>
+        <div class="reveal" style="display:flex;gap:16px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;">
+          <div class="num-badge">4</div>
+          <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.8);margin:0;">A lógica do uso das canetas acelera a demanda por porções menores e nutrição mais densa.</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- POR QUE GRUPO TRES -->
+<div style="background:#3d0038;padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">03 · Por que o Grupo Tres</div>
+      <h2 class="section-title">O parceiro certo para transformar<br>ideia em categoria</h2>
+      <p class="section-desc">A colaboração faz sentido porque combina capilaridade, know-how de consumo recorrente, canais fortes e apetite por expansão em alimentos.</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:56px;">
+      <div class="family-card reveal" style="transition-delay:0.05s">
+        <div class="family-number" aria-hidden="true">01</div>
+        <div class="accent-bar"></div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.25rem;margin:0 0 8px;">Capilaridade nacional</h3>
+        <div class="pill pill-accent" style="margin-bottom:16px;">Escala + Distribuição</div>
+        <p style="font-size:0.9rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">28 centros de distribuição e mais de 400 mil pontos de venda, impulsionando marcas como A Tal da Castanha e Jungle após a joint venture com a Positive.</p>
+      </div>
+      <div class="family-card reveal" style="transition-delay:0.1s">
+        <div class="family-number" aria-hidden="true">02</div>
+        <div class="accent-bar"></div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.25rem;margin:0 0 8px;">Food Solutions</h3>
+        <div class="pill pill-accent" style="margin-bottom:16px;">Entrada direta no food service</div>
+        <p style="font-size:0.9rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">A 3cpro atua com equipe comercial segmentada e soluções customizadas para diferentes canais de food solutions.</p>
+      </div>
+      <div class="family-card reveal" style="transition-delay:0.15s">
+        <div class="family-number" aria-hidden="true">03</div>
+        <div class="accent-bar"></div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.25rem;margin:0 0 8px;">Histórico de adjacências</h3>
+        <div class="pill pill-accent" style="margin-bottom:16px;">Apetite para ampliar portfólio</div>
+        <p style="font-size:0.9rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">Em 2026, o grupo anunciou a aquisição de Yoki e Kitano para ampliar presença em todas as ocasiões de consumo do lar brasileiro.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal" style="margin-top:40px;">
+      <p style="font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,0.9);margin:0;font-style:italic;">
+        "O Grupo Tres já domina o hábito recorrente do café e vem ampliando presença em alimentos e canais. Falta ocupar o espaço do alimento seco, porcionado, funcional e de finalização simples."
+      </p>
+    </div>
+
+  </section>
+</div>
+
+<!-- A TESE -->
+<div id="tese" style="background:linear-gradient(180deg,#3d0038,#600057);padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">04 · A Tese</div>
+      <h2 class="section-title">Da cápsula de café para<br>a cápsula de solução alimentar</h2>
+      <p class="section-desc">O conceito central não é apenas um produto. É uma nova lógica de consumo: porção padrão, preparo simples, recorrência, alto valor percebido e repetição escalável.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:56px;gap:32px;align-items:center;">
+      <div class="card reveal">
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.1rem;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:0.06em;margin:0 0 24px;">O que a cápsula de café resolveu</h3>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></div>
+            <span style="font-size:0.95rem;color:rgba(255,255,255,0.85);">Padrão de dose</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></div>
+            <span style="font-size:0.95rem;color:rgba(255,255,255,0.85);">Preparo rápido</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></div>
+            <span style="font-size:0.95rem;color:rgba(255,255,255,0.85);">Ritual simples</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></div>
+            <span style="font-size:0.95rem;color:rgba(255,255,255,0.85);">Recompra frequente</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:8px;height:8px;background:var(--accent);border-radius:50%;flex-shrink:0;"></div>
+            <span style="font-size:0.95rem;color:rgba(255,255,255,0.85);">Margem + conveniência</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-top:24px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.1);">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+          <span style="font-size:0.8rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);">virada de chave</span>
+        </div>
+      </div>
+
+      <div class="card card-accent reveal" style="transition-delay:0.1s;">
+        <div class="accent-bar"></div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 16px;">Café da Manhã em Cápsula</h3>
+        <p style="font-size:0.95rem;line-height:1.75;color:rgba(255,255,255,0.75);margin:0 0 20px;">A mesma lógica mental da cápsula aplicada ao alimento. Não é só sobre beber rápido. É sobre resolver momentos de alimentação com o mesmo nível de praticidade, padrão, shelf life e recorrência.</p>
+        <div style="background:rgba(229,41,95,0.15);border:1px solid rgba(229,41,95,0.3);border-radius:12px;padding:16px 20px;">
+          <p style="font-size:0.88rem;line-height:1.65;color:rgba(255,255,255,0.9);margin:0;font-style:italic;">
+            Uma categoria nova entre o que se bebe e o que se mastiga.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal" style="margin-top:40px;text-align:center;">
+      <p style="font-family:'Rubik',sans-serif;font-size:1.15rem;font-weight:600;line-height:1.75;color:white;margin:0;">
+        O Grupo Tres já domina o que o consumidor bebe. A oportunidade agora é dominar também o que ele <span style="color:var(--accent);">come nos mesmos momentos</span>, com a mesma lógica de praticidade, recorrência e escala.
+      </p>
+    </div>
+
+  </section>
+</div>
+
+<!-- PLATAFORMA -->
+<div style="background:#600057;padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">05 · Arquitetura da Plataforma</div>
+      <h2 class="section-title">Duas linhas. Dois canais.<br>Muitas ocasiões de consumo.</h2>
+      <p class="section-desc">A categoria pode nascer ampla o suficiente para varejo e food service, sem perder clareza de portfólio.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:56px;gap:24px;">
+      <div class="family-card reveal" style="transition-delay:0.05s">
+        <div class="family-number" aria-hidden="true">L1</div>
+        <div class="pill pill-accent" style="margin-bottom:20px;">Linha 1</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 8px;">Prática + Saudável</h3>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.6);margin:0 0 24px;">Entrada ampla de mercado, sabor acessível, preparo simples e nutrição equilibrada.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Foco em praticidade real</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Fibras e boa saciedade</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Alto giro no varejo</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Custo competitivo no food service</div>
+        </div>
+      </div>
+      <div class="family-card reveal" style="transition-delay:0.1s">
+        <div class="family-number" aria-hidden="true">L2</div>
+        <div class="pill pill-accent" style="margin-bottom:20px;">Linha 2</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 8px;">Prática + Saudável + Funcional</h3>
+        <p style="font-size:0.88rem;color:rgba(255,255,255,0.6);margin:0 0 24px;">Versões com proteínas, peptídeos, creatina, vitaminas, energia e outras inserções conforme canal e público.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Maior valor percebido</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Premiumização</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Adequação por canal e audiência</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Densidade nutricional em porções menores</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-top:24px;gap:24px;">
+      <div class="card reveal" style="transition-delay:0.15s">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.1rem;margin:0;">Canal 1 · Varejo</h3>
+        </div>
+        <p style="font-size:0.9rem;line-height:1.7;color:rgba(255,255,255,0.7);margin:0;">Potes individuais, papel forneável, leitura premium, shelf life longo, gôndola, conveniência, farmácia, e-commerce e canal moderno.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:0.2s">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px;">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.1rem;margin:0;">Canal 2 · Food Service</h3>
+        </div>
+        <p style="font-size:0.9rem;line-height:1.7;color:rgba(255,255,255,0.7);margin:0;">Packs maiores, custo por porção mais baixo, preparo extremamente simples, pouca exigência de equipamento e menos peso operacional.</p>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- PRODUTOS -->
+<div id="produtos" style="background:linear-gradient(180deg,#600057,#3d0038);padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">06 · As Quatro Famílias</div>
+      <h2 class="section-title">Uma plataforma seca,<br>inteligente e escalável</h2>
+      <p class="section-desc">Produtos pensados para resolver momentos de consumo com pouco volume, alta conveniência e forte apelo de marca.</p>
+    </div>
+
+    <!-- Família 01 -->
+    <div class="family-card reveal" style="margin-top:56px;">
+      <div class="family-number" aria-hidden="true">01</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        <div>
+          <div class="pill pill-accent" style="margin-bottom:16px;">Família 01</div>
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.6rem;margin:0 0 12px;">Overnight Oats Proteico<br>e Mingau Proteico</h3>
+          <p style="font-size:0.92rem;line-height:1.75;color:rgba(255,255,255,0.65);margin:0 0 24px;">A porta de entrada mais forte para o conceito de café da manhã em cápsula. Pode ser quente ou frio, com água ou leite, no varejo e no food service.</p>
+          <h4 style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin:0 0 12px;">Leituras de mercado</h4>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="flavor-tag"><div class="flavor-dot"></div>Café da manhã rápido sem perder qualidade</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Porções menores com mais densidade nutricional</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Fibras hidrossolúveis para saciedade</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Versão base e versão funcional com protein upgrade</div>
+          </div>
+          <div style="display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;">
+            <span class="pill">combate</span>
+            <span class="pill">intermediário</span>
+            <span class="pill pill-accent">premium funcional</span>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin:0 0 16px;">Sabores propostos</h4>
+          <div style="display:flex;flex-direction:column;">
+            <div class="flavor-tag"><div class="flavor-dot"></div>Maçã com coco e canela</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Maçã verde</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Cocada</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Abacaxi com canela</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Coco com matcha</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Pitaya</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Manga com gengibre</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Chocolate com café</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Chocolate com avelã</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Chocolate com laranja</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Família 02 -->
+    <div class="family-card reveal" style="margin-top:24px;">
+      <div class="family-number" aria-hidden="true">02</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        <div>
+          <div class="pill pill-accent" style="margin-bottom:16px;">Família 02</div>
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.6rem;margin:0 0 12px;">Bolo Funcional<br>em Pó</h3>
+          <p style="font-size:0.92rem;line-height:1.75;color:rgba(255,255,255,0.65);margin:0 0 24px;">Indulgência prática com alto valor percebido. Prazer, sobremesa e lanche inteligente sem comprometer a tese de saudabilidade.</p>
+          <div class="grid-2" style="gap:16px;">
+            <div style="text-align:center;background:rgba(229,41,95,0.1);border:1px solid rgba(229,41,95,0.2);border-radius:14px;padding:16px 12px;">
+              <div style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);margin-bottom:4px;">Attach rate</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">com bebidas quentes</div>
+            </div>
+            <div style="text-align:center;background:rgba(229,41,95,0.1);border:1px solid rgba(229,41,95,0.2);border-radius:14px;padding:16px 12px;">
+              <div style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);margin-bottom:4px;">Margem superior</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">preparo simples</div>
+            </div>
+            <div style="text-align:center;background:rgba(229,41,95,0.1);border:1px solid rgba(229,41,95,0.2);border-radius:14px;padding:16px 12px;">
+              <div style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);margin-bottom:4px;">Indulgência</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">saudável</div>
+            </div>
+            <div style="text-align:center;background:rgba(229,41,95,0.1);border:1px solid rgba(229,41,95,0.2);border-radius:14px;padding:16px 12px;">
+              <div style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1rem;color:var(--accent);margin-bottom:4px;">Expansão</div>
+              <div style="font-size:0.75rem;color:rgba(255,255,255,0.5);">do portfólio</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:0.75rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.4);margin:0 0 16px;">Sabores propostos</h4>
+          <div style="display:flex;flex-direction:column;">
+            <div class="flavor-tag"><div class="flavor-dot"></div>Chocolate belga com nibs de cacau</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Café com chocolate amargo</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Cenoura com chocolate</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Limão siciliano com blueberry e chocolate branco</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Maçã caramelizada com canela</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Cheesecake de frutas vermelhas</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Red velvet</div>
+            <div class="flavor-tag"><div class="flavor-dot"></div>Banoffee</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Famílias 03 e 04 -->
+    <div class="grid-2" style="margin-top:24px;gap:24px;">
+      <div class="family-card reveal" style="transition-delay:0.05s">
+        <div class="family-number" aria-hidden="true">03</div>
+        <div class="pill pill-accent" style="margin-bottom:16px;">Família 03</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 12px;">Sopas Desidratadas</h3>
+        <p style="font-size:0.88rem;line-height:1.7;color:rgba(255,255,255,0.6);margin:0 0 20px;">Refeição leve e quente. Do jantar leve à conveniência, com preparo de baixíssima barreira.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Ideal para noite, trabalho e conveniência</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Linha prática e linha funcional</div>
+        </div>
+        <h4 style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin:0 0 10px;">MVP sugerido</h4>
+        <div style="display:flex;flex-direction:column;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Carne com legumes</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Abóbora com gengibre</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Tomate com manjericão</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Mandioquinha com frango</div>
+        </div>
+      </div>
+      <div class="family-card reveal" style="transition-delay:0.1s">
+        <div class="family-number" aria-hidden="true">04</div>
+        <div class="pill pill-accent" style="margin-bottom:16px;">Família 04</div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.4rem;margin:0 0 12px;">Waffle / Panqueca<br>em Pó</h3>
+        <p style="font-size:0.88rem;line-height:1.7;color:rgba(255,255,255,0.6);margin:0 0 20px;">Sensação de comida fresca com alto valor percebido. Receita doce ou salgada sem equipamento dedicado complexo.</p>
+        <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Alto valor percebido</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Sem equipamento dedicado complexo</div>
+        </div>
+        <h4 style="font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin:0 0 10px;">MVP sugerido</h4>
+        <div style="display:flex;flex-direction:column;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Original</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Banana com canela</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Chocolate com aveia</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Cacau com avelã</div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- ECONOMIA -->
+<div style="background:#3d0038;padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">11 · Economia da Tese</div>
+      <h2 class="section-title">Alta margem percebida.<br>Baixa fricção operacional.</h2>
+      <p class="section-desc">O ganho estratégico nasce da combinação entre shelf life, simplicidade de preparo, distribuição e attach rate com café e bebidas.</p>
+    </div>
+
+    <div class="grid-3" style="margin-top:56px;gap:20px;">
+      <div class="card reveal" style="transition-delay:0.05s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;" aria-hidden="true"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 10px;">Shelf life e logística</h3>
+        <p style="font-size:0.87rem;line-height:1.65;color:rgba(255,255,255,0.6);margin:0;">Produto seco permite maior validade, menos dependência de cadeia fria e capilaridade maior.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:0.1s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 10px;">Preparo de baixíssima barreira</h3>
+        <p style="font-size:0.87rem;line-height:1.65;color:rgba(255,255,255,0.6);margin:0;">Misturar, hidratar, aquecer ou finalizar. Menos erro, menos perda e menos necessidade de equipe técnica.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:0.15s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;" aria-hidden="true"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 10px;">Alto valor agregado por porção</h3>
+        <p style="font-size:0.87rem;line-height:1.65;color:rgba(255,255,255,0.6);margin:0;">O consumidor percebe conveniência, funcionalidade, textura e ritual.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:0.2s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 10px;">Attach rate com portfólio Tres</h3>
+        <p style="font-size:0.87rem;line-height:1.65;color:rgba(255,255,255,0.6);margin:0;">Café, cappuccino, bebidas vegetais e isotonia potencializam combos e recorrência.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:0.25s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 10px;">Do combate ao premium</h3>
+        <p style="font-size:0.87rem;line-height:1.65;color:rgba(255,255,255,0.6);margin:0;">A arquitetura permite entrada ampla e premiumização por funcionalidade.</p>
+      </div>
+      <div class="card reveal" style="transition-delay:0.3s">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom:16px;" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 10px;">Sem peso de equipamento dedicado</h3>
+        <p style="font-size:0.87rem;line-height:1.65;color:rgba(255,255,255,0.6);margin:0;">A linha seca exige pouca estrutura extra para operar, ao contrário do modelo de comodato.</p>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal" style="margin-top:40px;text-align:center;">
+      <p style="font-size:1rem;line-height:1.75;color:rgba(255,255,255,0.9);margin:0;">Uma categoria seca e funcional <span style="color:var(--accent);font-weight:600;">amplia margem, reduz complexidade</span>, conversa com varejo e food service e cria novas receitas recorrentes para a Tres.</p>
+    </div>
+
+  </section>
+</div>
+
+<!-- POR QUE JUNTOS -->
+<div id="parceria" style="background:linear-gradient(180deg,#3d0038,#600057);padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">12 · Por que Juntos</div>
+      <h2 class="section-title">Light is Good traz o laboratório.<br>Grupo Tres traz a alavanca.</h2>
+      <p class="section-desc">A velocidade de execução nasce da complementaridade.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:24px;align-items:center;margin-top:56px;">
+      <div class="card reveal">
+        <div class="accent-bar"></div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.3rem;margin:0 0 24px;">Light is Good</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Foodtech orientada a produto e tendência</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Leitura fina de comportamento e ocasiões de consumo</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Agilidade de desenvolvimento e prototipagem</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Capacidade de validar rápido em operação real</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Marca com repertório em saudabilidade e prazer</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:center;">
+        <div style="width:56px;height:56px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Rubik',sans-serif;font-weight:900;font-size:1.4rem;">+</div>
+      </div>
+
+      <div class="card reveal" style="transition-delay:0.1s">
+        <div class="accent-bar"></div>
+        <h3 style="font-family:'Rubik',sans-serif;font-weight:800;font-size:1.3rem;margin:0 0 24px;">Grupo Tres</h3>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <div class="flavor-tag"><div class="flavor-dot"></div>Escala industrial e distribuição nacional</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Know-how de consumo recorrente</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Presença forte em varejo e food service</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Portfólio que acopla a categoria com sinergia</div>
+          <div class="flavor-tag"><div class="flavor-dot"></div>Capacidade de trade, merchandising e aceleração comercial</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal" style="margin-top:40px;text-align:center;">
+      <p style="font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,0.9);margin:0;">A Light is Good ajuda a criar a faísca. O Grupo Tres ajuda a transformar a faísca em <span style="color:var(--accent);font-weight:600;">categoria nacional</span>.</p>
+    </div>
+
+  </section>
+</div>
+
+<!-- MODELOS DE APROXIMAÇÃO -->
+<div style="background:#600057;padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">13 · Modelos de Aproximação</div>
+      <h2 class="section-title">Começar com piloto.<br>Crescer com estrutura.</h2>
+      <p class="section-desc">A proposta pode nascer comercial e evoluir conforme tração, sinergia e tese de crescimento.</p>
+    </div>
+
+    <div style="margin-top:56px;display:flex;flex-direction:column;gap:0;">
+      <div style="display:flex;gap:24px;align-items:flex-start;" class="reveal" style="transition-delay:0.05s">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="num-badge">1</div>
+          <div style="width:2px;height:60px;background:linear-gradient(180deg,rgba(229,41,95,0.5),rgba(229,41,95,0.1));margin-top:4px;"></div>
+        </div>
+        <div style="padding-bottom:40px;">
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.15rem;margin:0 0 8px;margin-top:8px;">Piloto comercial</h3>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">Desenvolvimento conjunto, lote piloto, validação de canais, estudo de recompra e ticket.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;align-items:flex-start;" class="reveal" style="transition-delay:0.1s">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="num-badge">2</div>
+          <div style="width:2px;height:60px;background:linear-gradient(180deg,rgba(229,41,95,0.5),rgba(229,41,95,0.1));margin-top:4px;"></div>
+        </div>
+        <div style="padding-bottom:40px;">
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.15rem;margin:0 0 8px;margin-top:8px;">Co-branding</h3>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">Linha assinada Light is Good × Grupo Tres com narrativa de categoria e planos de lançamento.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;align-items:flex-start;" class="reveal" style="transition-delay:0.15s">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="num-badge">3</div>
+          <div style="width:2px;height:60px;background:linear-gradient(180deg,rgba(229,41,95,0.5),rgba(229,41,95,0.1));margin-top:4px;"></div>
+        </div>
+        <div style="padding-bottom:40px;">
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.15rem;margin:0 0 8px;margin-top:8px;">Joint venture / Investimento</h3>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">Estrutura para acelerar crescimento, fábrica, portfólio e distribuição.</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:24px;align-items:flex-start;" class="reveal" style="transition-delay:0.2s">
+        <div style="display:flex;flex-direction:column;align-items:center;flex-shrink:0;">
+          <div class="num-badge" style="background:rgba(229,41,95,0.3);border:1px solid rgba(229,41,95,0.5);">4</div>
+        </div>
+        <div>
+          <h3 style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1.15rem;margin:0 0 8px;margin-top:8px;">M&A como opção de futuro</h3>
+          <p style="font-size:0.92rem;line-height:1.7;color:rgba(255,255,255,0.65);margin:0;">Se a tese se provar vencedora, a evolução para transação mais profunda fica naturalmente aberta.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal" style="margin-top:16px;">
+      <p style="font-size:0.95rem;line-height:1.75;color:rgba(255,255,255,0.85);margin:0;font-style:italic;">Não é uma proposta de venda imediata. É uma proposta de construção conjunta com abertura estratégica para capturar valor no longo prazo.</p>
+    </div>
+
+  </section>
+</div>
+
+<!-- O QUE PEDIMOS AGORA -->
+<div id="contato" style="background:#3d0038;padding:100px 0;">
+  <section style="max-width:1200px;margin:0 auto;padding:0 24px;">
+
+    <div class="reveal">
+      <div class="section-label">14 · O que Pedimos Agora</div>
+      <h2 class="section-title">Luz verde para<br>cocriar a categoria</h2>
+      <p class="section-desc">A proposta não pede um salto cego. Pede um piloto claro, um funil de decisão e uma mesa comum de desenvolvimento.</p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px;margin-top:56px;max-width:720px;">
+      <div style="display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;" class="reveal" style="transition-delay:0.05s">
+        <div class="num-badge" style="flex-shrink:0;">1</div>
+        <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.85);margin:0;margin-top:10px;">Definir famílias prioritárias para piloto: overnight/mingau + bolo em pó.</p>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;" class="reveal" style="transition-delay:0.1s">
+        <div class="num-badge" style="flex-shrink:0;">2</div>
+        <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.85);margin:0;margin-top:10px;">Alinhar tese nutricional e recorte de portfólio por canal.</p>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;" class="reveal" style="transition-delay:0.15s">
+        <div class="num-badge" style="flex-shrink:0;">3</div>
+        <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.85);margin:0;margin-top:10px;">Construir mockups finais, formulações e teste de usabilidade/preparo.</p>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;" class="reveal" style="transition-delay:0.2s">
+        <div class="num-badge" style="flex-shrink:0;">4</div>
+        <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.85);margin:0;margin-top:10px;">Escolher 2 frentes de validação: varejo porcionado + food service econômico.</p>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;" class="reveal" style="transition-delay:0.25s">
+        <div class="num-badge" style="flex-shrink:0;">5</div>
+        <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.85);margin:0;margin-top:10px;">Medir taxa de prova, recompra, aderência operacional e potencial de margem.</p>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:16px;padding:24px;" class="reveal" style="transition-delay:0.3s">
+        <div class="num-badge" style="flex-shrink:0;">6</div>
+        <p style="font-size:0.95rem;line-height:1.65;color:rgba(255,255,255,0.85);margin:0;margin-top:10px;">Decidir escala, co-branding e próxima estrutura de parceria.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;" class="reveal">
+      <div style="text-align:center;background:rgba(229,41,95,0.12);border:1px solid rgba(229,41,95,0.25);border-radius:20px;padding:32px 20px;">
+        <div style="font-family:'Rubik',sans-serif;font-size:1.4rem;font-weight:900;color:var(--accent);margin-bottom:8px;">90 dias</div>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.5;">piloto estruturado</div>
+      </div>
+      <div style="text-align:center;background:rgba(229,41,95,0.12);border:1px solid rgba(229,41,95,0.25);border-radius:20px;padding:32px 20px;">
+        <div style="font-family:'Rubik',sans-serif;font-size:1.4rem;font-weight:900;color:var(--accent);margin-bottom:8px;">go / no-go</div>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.5;">com base em tração</div>
+      </div>
+      <div style="text-align:center;background:rgba(229,41,95,0.12);border:1px solid rgba(229,41,95,0.25);border-radius:20px;padding:32px 20px;">
+        <div style="font-family:'Rubik',sans-serif;font-size:1.4rem;font-weight:900;color:var(--accent);margin-bottom:8px;">escala</div>
+        <div style="font-size:0.82rem;color:rgba(255,255,255,0.6);line-height:1.5;">ou estrutura mais profunda</div>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<!-- CLOSING -->
+<div class="closing">
+  <div style="position:relative;z-index:1;max-width:800px;margin:0 auto;">
+    <div style="font-size:0.75rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(229,41,95,0.8);margin-bottom:32px;">
+      Café da Manhã em Cápsula
+    </div>
+    <h2 style="font-family:'Rubik',sans-serif;font-size:clamp(3rem,8vw,6rem);font-weight:900;line-height:1;letter-spacing:-0.03em;margin:0 0 32px;">
+      Basta uma<br><span style="color:var(--accent);">faísca.</span>
+    </h2>
+    <p style="font-size:1.1rem;line-height:1.8;color:rgba(255,255,255,0.75);max-width:600px;margin:0 auto 48px;">
+      A Tres já construiu a cultura da cápsula. A Light is Good pode ajudar a transformar essa lógica em uma nova categoria de alimento.
+    </p>
+    <div style="display:inline-block;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:16px;padding:20px 40px;margin-bottom:56px;">
+      <p style="font-family:'Rubik',sans-serif;font-size:1.1rem;font-weight:700;margin:0;color:white;">Uma nova categoria. Uma grande oportunidade.</p>
+    </div>
+
+    <!-- Logos -->
+    <div style="display:flex;align-items:center;justify-content:center;gap:0;">
+      <img src="tres%20light.png" alt="Light is Good × Grupo Tres" style="height:64px;width:auto;display:block;opacity:0.92;" />
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer style="background:#3d0038;border-top:1px solid rgba(255,255,255,0.06);padding:40px 24px;text-align:center;">
+  <p style="font-family:'Rubik',sans-serif;font-weight:700;font-size:1rem;margin:0 0 8px;">Light is Good <span style="color:var(--accent);">×</span> Grupo Tres</p>
+  <p style="font-size:0.8rem;color:rgba(255,255,255,0.35);margin:0;">Proposta estratégica · Fortaleza, Abril 2026</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Smooth active nav
+  const sections = document.querySelectorAll('[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop;
+      if (window.scrollY >= sectionTop - 120) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.style.color = link.getAttribute('href') === '#' + current
+        ? 'white'
+        : 'rgba(255,255,255,0.6)';
+    });
+  });
+</script>
+
+</body>
+</html>
